@@ -1,0 +1,12 @@
+{
+  "name": "monorepo",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "products": "pnpm --filter products-service"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

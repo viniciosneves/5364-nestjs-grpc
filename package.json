@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "products": "pnpm --filter products-service"
+    "products": "pnpm --filter products-service",
+    "orders": "pnpm --filter orders-service"
   },
   "keywords": [],
   "author": "",

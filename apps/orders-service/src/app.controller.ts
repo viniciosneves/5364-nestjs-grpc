@@ -1,23 +1,11 @@
 import { Controller, Get, Inject, OnModuleInit } from '@nestjs/common';
-import { Observable } from 'rxjs';
 import { ClientGrpc } from '@nestjs/microservices';
-
-interface ProductById {
-  id: number;
-}
-
-interface Product {
-  id: number;
-  name: string;
-}
-
-interface ProductService {
-  findOne(data: ProductById): Observable<Product>;
-}
+import { ProductServiceClient, Product, ProductById } from 'internal-protos';
+import { Observable } from 'rxjs';
 
 @Controller()
 export class AppController implements OnModuleInit {
-  private productService: ProductService;
+  private productService: ProductServiceClient;
   private clientGrpc: ClientGrpc;
 
   constructor(@Inject('PRODUCT_PACKAGE') private c) {
@@ -26,11 +14,12 @@ export class AppController implements OnModuleInit {
 
   onModuleInit() {
     this.productService =
-      this.clientGrpc.getService<ProductService>('ProductService');
+      this.clientGrpc.getService<ProductServiceClient>('ProductService');
   }
 
   @Get()
-  getHello() {
-    return this.productService.findOne({ id: 2 });
+  getHello(): Observable<Product> {
+    const payload: ProductById = { id: 1 };
+    return this.productService.findOne(payload);
   }
 }

@@ -22,6 +22,9 @@ importers:
       '@nestjs/platform-express':
         specifier: ^11.0.1
         version: 11.1.13(@nestjs/common@11.1.13(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.13)
+      internal-protos:
+        specifier: workspace:*
+        version: link:../../packages/internal-protos
       reflect-metadata:
         specifier: ^0.2.2
         version: 0.2.2
@@ -122,6 +125,9 @@ importers:
       '@nestjs/platform-express':
         specifier: ^11.0.1
         version: 11.1.13(@nestjs/common@11.1.13(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.13)
+      internal-protos:
+        specifier: workspace:*
+        version: link:../../packages/internal-protos
       reflect-metadata:
         specifier: ^0.2.2
         version: 0.2.2

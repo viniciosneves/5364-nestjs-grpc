@@ -1,4 +1,7 @@
 {
+  "dependencies": {
+    "@nestjs/mapped-types": "*"
+  },
   "name": "monorepo",
   "version": "1.0.0",
   "description": "",

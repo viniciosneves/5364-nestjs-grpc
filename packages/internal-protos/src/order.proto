@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package order;
+
+service OrderService {
+    rpc SubscribeOrderStatus (OrderById) returns (stream OrderStatusUpdate) {}
+}
+
+message OrderById {
+    string id = 1;
+}
+
+message OrderStatusUpdate {
+    string orderId = 1;
+    string status = 2;
+    string timestamp = 3;
+    string message = 4;
+}
+

@@ -35,7 +35,7 @@ export class OrderService {
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} order`;
+    return this.orders.find((o) => o.id == id);
   }
 
   update(id: number, updateOrderDto: UpdateOrderDto) {

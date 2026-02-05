@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "internal-protos": "pnpm --filter internal-protos",
     "products": "pnpm --filter products-service",
     "orders": "pnpm --filter orders-service"
   },

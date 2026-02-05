@@ -1,0 +1,37 @@
+{
+  "name": "internal-protos",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "generate": "protoc --plugin=./node_modules/.bin/protoc-gen-ts_proto --ts_proto_out=./generated --ts_proto_opt=nestJs=true,outputServices=grpc-js src/*.proto",
+    "build": "pnpm generate && tsc  && copyfiles -u 1 src/*.proto dist/src"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.25.0",
+  "dependencies": {
+    "protoc": "^33.4.0",
+    "ts-proto": "^2.11.0",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@bufbuild/protobuf": "^2.10.2",
+    "@grpc/grpc-js": "^1.14.3",
+    "@nestjs/microservices": "^11.1.12",
+    "@types/node": "^22.19.7",
+    "copyfiles": "^2.4.1",
+    "rxjs": "^7.8.2"
+  },
+  "peerDependencies": {
+    "@bufbuild/protobuf": "^2.10.2",
+    "@grpc/grpc-js": "^1.14.3",
+    "@nestjs/microservices": "^11.1.12",
+    "rxjs": "^7.8.2"
+  }
+}
